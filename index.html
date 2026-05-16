@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday zau zau zau</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg: #0d0810;
+        --bg2: #130b1a;
+        --gold: #f0c060;
+        --gold2: #e89030;
+        --rose: #e8608a;
+        --lavender: #c48fff;
+        --cream: #fdf6ee;
+        --muted: rgba(253, 246, 238, 0.45);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        font-family: "Outfit", sans-serif;
+        overflow-x: hidden;
+        cursor: none;
+      }
+
+      /* ── CURSOR ── */
+      #cur {
+        position: fixed;
+        width: 12px;
+        height: 12px;
+        background: var(--gold);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.15s,
+          height 0.15s,
+          background 0.2s;
+        mix-blend-mode: screen;
+      }
+      #cur2 {
+        position: fixed;
+        width: 34px;
+        height: 34px;
+        border: 1.5px solid rgba(240, 192, 96, 0.35);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        transition: all 0.14s ease;
+      }
+
+      /* ── CANVAS ── */
+      #cvs {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* ── ORBS ── */
+      .orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(90px);
+        pointer-events: none;
+        z-index: 0;
+        animation: orbMove 14s ease-in-out infinite alternate;
+      }
+      .o1 {
+        width: 480px;
+        height: 480px;
+        background: #5a1f8a;
+        opacity: 0.18;
+        top: -120px;
+        left: -80px;
+      }
+      .o2 {
+        width: 360px;
+        height: 360px;
+        background: #b03060;
+        opacity: 0.15;
+        bottom: -60px;
+        right: -60px;
+        animation-delay: 5s;
+      }
+      .o3 {
+        width: 280px;
+        height: 280px;
+        background: #8040c0;
+        opacity: 0.12;
+        top: 45%;
+        right: 10%;
+        animation-delay: 10s;
+      }
+
+      /* ── HERO ── */
+      .hero {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem 2rem 6rem;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .hero-eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--gold);
+        opacity: 0.8;
+        margin-bottom: 1.8rem;
+        animation: fadeUp 1s 0.1s both;
+      }
+
+      .hero-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2.8rem, 9vw, 7.5rem);
+        font-weight: 300;
+        line-height: 1.05;
+        color: var(--cream);
+        animation: fadeUp 1s 0.3s both;
+      }
+      .hero-name em {
+        font-style: italic;
+        background: linear-gradient(
+          130deg,
+          var(--gold),
+          var(--rose),
+          var(--lavender)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero-date {
+        margin-top: 1.6rem;
+        font-size: clamp(1rem, 2.5vw, 1.4rem);
+        color: var(--muted);
+        letter-spacing: 0.12em;
+        animation: fadeUp 1s 0.5s both;
+      }
+      .hero-date span {
+        color: var(--gold);
+        font-weight: 500;
+      }
+
+      .hero-tagline {
+        margin-top: 0.8rem;
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.1rem, 2.8vw, 1.7rem);
+        font-style: italic;
+        color: var(--lavender);
+        opacity: 0.85;
+        animation: fadeUp 1s 0.65s both;
+      }
+
+      .age-badge {
+        margin-top: 2.4rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        background: rgba(240, 192, 96, 0.1);
+        border: 1px solid rgba(240, 192, 96, 0.28);
+        padding: 0.6rem 1.6rem;
+        border-radius: 100px;
+        color: var(--gold);
+        font-size: 0.88rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        animation: fadeUp 1s 0.8s both;
+      }
+
+      .scroll-hint {
+        position: absolute;
+        bottom: 2.2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        color: rgba(253, 246, 238, 0.25);
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        animation: bob 2.5s ease-in-out infinite;
+      }
+
+      /* ── PHOTO GALLERY ── */
+      .gallery-section {
+        position: relative;
+        z-index: 1;
+        padding: 5rem 2rem;
+        max-width: 1160px;
+        margin: 0 auto;
+      }
+
+      .section-tag {
+        font-size: 0.7rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--rose);
+        margin-bottom: 0.8rem;
+      }
+      .section-heading {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2rem, 5vw, 3.4rem);
+        color: var(--cream);
+        margin-bottom: 3rem;
+        line-height: 1.2;
+      }
+
+      /* Masonry-like gallery */
+      .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: auto;
+        gap: 1rem;
+      }
+
+      /* Each photo slot */
+      .photo-slot {
+        position: relative;
+        overflow: hidden;
+        border-radius: 16px;
+        cursor: none;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        transition:
+          transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+          box-shadow 0.35s;
+      }
+      .photo-slot:hover {
+        transform: scale(1.03) translateY(-4px);
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, 0.55),
+          0 0 0 1px rgba(240, 192, 96, 0.25);
+        z-index: 2;
+      }
+
+      /* span rules for variety */
+      .photo-slot:nth-child(1) {
+        grid-column: span 2;
+        aspect-ratio: 16/9;
+      }
+      .photo-slot:nth-child(2) {
+        grid-column: span 1;
+        aspect-ratio: 3/4;
+      }
+      .photo-slot:nth-child(3) {
+        grid-column: span 1;
+        aspect-ratio: 1/1;
+      }
+      .photo-slot:nth-child(4) {
+        grid-column: span 1;
+        aspect-ratio: 1/1;
+      }
+      .photo-slot:nth-child(5) {
+        grid-column: span 1;
+        aspect-ratio: 3/4;
+      }
+      .photo-slot:nth-child(6) {
+        grid-column: span 2;
+        aspect-ratio: 16/9;
+      }
+
+      .photo-slot img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease;
+      }
+      .photo-slot:hover img {
+        transform: scale(1.07);
+      }
+
+      /* Placeholder when no real image */
+      .photo-placeholder {
+        width: 100%;
+        height: 100%;
+        min-height: 180px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        color: rgba(253, 246, 238, 0.2);
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.03),
+          rgba(255, 255, 255, 0.06)
+        );
+      }
+      .photo-placeholder .ph-icon {
+        font-size: 2.5rem;
+        opacity: 0.35;
+      }
+      .photo-placeholder .ph-label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        opacity: 0.5;
+      }
+
+      /* Overlay on hover */
+      .photo-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(13, 8, 16, 0.7) 0%,
+          transparent 55%
+        );
+        opacity: 0;
+        transition: opacity 0.35s;
+        display: flex;
+        align-items: flex-end;
+        padding: 1.2rem 1.4rem;
+      }
+      .photo-slot:hover .photo-overlay {
+        opacity: 1;
+      }
+      .photo-caption {
+        color: var(--cream);
+        font-size: 0.82rem;
+        font-style: italic;
+        opacity: 0.9;
+      }
+
+      /* ── COUNTDOWN ── */
+      .countdown-section {
+        position: relative;
+        z-index: 1;
+        padding: 5rem 2rem;
+        text-align: center;
+      }
+
+      .countdown-ring {
+        display: inline-block;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        border: 2px solid rgba(240, 192, 96, 0.2);
+        box-shadow:
+          0 0 60px rgba(240, 192, 96, 0.1),
+          inset 0 0 40px rgba(240, 192, 96, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        margin: 0 auto 2rem;
+        animation: ringPulse 3s ease-in-out infinite;
+      }
+      .countdown-number {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 4rem;
+        font-weight: 600;
+        line-height: 1;
+        background: linear-gradient(135deg, var(--gold), var(--rose));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .countdown-label {
+        color: var(--muted);
+        font-size: 0.75rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        margin-top: 0.2rem;
+      }
+
+      .countdown-text {
+        color: var(--cream);
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.3rem, 3vw, 2rem);
+        font-style: italic;
+        opacity: 0.8;
+      }
+
+      /* ── CAKE ── */
+      .cake-section {
+        position: relative;
+        z-index: 1;
+        padding: 4rem 2rem;
+        text-align: center;
+      }
+      .cake {
+        font-size: clamp(6rem, 14vw, 11rem);
+        display: inline-block;
+        animation: floatCake 3.5s ease-in-out infinite;
+        filter: drop-shadow(0 0 50px rgba(240, 192, 96, 0.45));
+        cursor: none;
+        transition: transform 0.2s;
+      }
+      .cake:active {
+        transform: scale(1.15) rotate(-8deg);
+      }
+      .cake-hint {
+        color: var(--muted);
+        font-size: 0.82rem;
+        letter-spacing: 0.12em;
+        margin-top: 0.8rem;
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      /* ── WISHES ── */
+      .wishes-section {
+        position: relative;
+        z-index: 1;
+        padding: 5rem 2rem;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .wishes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+        gap: 1.2rem;
+      }
+
+      .wish-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 18px;
+        padding: 1.8rem;
+        cursor: none;
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.3s,
+          border-color 0.3s,
+          background 0.3s;
+      }
+      .wish-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 18px;
+        background: radial-gradient(
+          circle at 50% 0%,
+          rgba(240, 192, 96, 0.08),
+          transparent 70%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .wish-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(240, 192, 96, 0.22);
+        background: rgba(240, 192, 96, 0.04);
+      }
+      .wish-card:hover::after {
+        opacity: 1;
+      }
+      .wish-icon {
+        font-size: 2rem;
+        margin-bottom: 0.9rem;
+        display: block;
+      }
+      .wish-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.25rem;
+        color: var(--cream);
+        margin-bottom: 0.5rem;
+      }
+      .wish-body {
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.75;
+      }
+
+      /* ── CLOSING ── */
+      .closing {
+        position: relative;
+        z-index: 1;
+        padding: 6rem 2rem 5rem;
+        text-align: center;
+      }
+      .closing-main {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2rem, 6vw, 4.5rem);
+        font-weight: 300;
+        color: var(--cream);
+        line-height: 1.15;
+      }
+      .closing-main em {
+        font-style: italic;
+        background: linear-gradient(130deg, var(--gold), var(--rose));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .closing-sub {
+        margin-top: 1.2rem;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.7;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        padding: 2.5rem 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        color: rgba(253, 246, 238, 0.2);
+        font-size: 0.8rem;
+        letter-spacing: 0.06em;
+      }
+      footer strong {
+        color: var(--gold);
+      }
+
+      /* ── DIVIDER ── */
+      .div {
+        border: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        max-width: 1100px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ── CONFETTI ── */
+      .cf {
+        position: fixed;
+        pointer-events: none;
+        z-index: 990;
+        border-radius: 2px;
+        will-change: transform;
+      }
+
+      /* ── KEYFRAMES ── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(28px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes floatCake {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(3deg);
+        }
+      }
+      @keyframes bob {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(7px);
+        }
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.4;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      @keyframes orbMove {
+        from {
+          transform: translate(0, 0) scale(1);
+        }
+        to {
+          transform: translate(30px, 25px) scale(1.12);
+        }
+      }
+      @keyframes ringPulse {
+        0%,
+        100% {
+          box-shadow:
+            0 0 60px rgba(240, 192, 96, 0.1),
+            inset 0 0 40px rgba(240, 192, 96, 0.05);
+        }
+        50% {
+          box-shadow:
+            0 0 90px rgba(240, 192, 96, 0.22),
+            inset 0 0 60px rgba(240, 192, 96, 0.1);
+        }
+      }
+      @keyframes starPop {
+        0% {
+          transform: translate(-50%, -50%) scale(0) rotate(0deg);
+          opacity: 1;
+        }
+        70% {
+          transform: translate(-50%, -50%) scale(1.5) rotate(180deg);
+          opacity: 0.8;
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(0) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* responsive */
+      @media (max-width: 640px) {
+        .photo-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .photo-slot:nth-child(1),
+        .photo-slot:nth-child(6) {
+          grid-column: span 2;
+        }
+        .photo-slot:nth-child(2),
+        .photo-slot:nth-child(3),
+        .photo-slot:nth-child(4),
+        .photo-slot:nth-child(5) {
+          grid-column: span 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="cur"></div>
+    <div id="cur2"></div>
+    <canvas id="cvs"></canvas>
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+
+    <!-- ══ HERO ══ -->
+    <section class="hero">
+      <p class="hero-eyebrow">✦ Happy birthday ✦</p>
+      <h1 class="hero-name">
+        Arlita<br />
+        <em>Dzau Zachra</em>
+      </h1>
+      <p class="hero-date">17 mei <span>2008</span></p>
+      <p class="hero-tagline">
+        -----------------------------------------------
+      </p>
+      <div class="age-badge">🎂 &nbsp;happy 18th birthday zauzauzau</div>
+      <p class="scroll-hint">↓ scroll ↓</p>
+    </section>
+
+    <hr class="div" />
+
+    <!-- ══ GALLERY ══ -->
+    <section class="gallery-section">
+      <p class="section-tag">📸</p>
+      <h2 class="section-heading">
+        Nah ini mahluknya
+        <em style="font-style: italic; color: var(--gold)">Arlita</em><br />zau
+        zau zau zau
+      </h2>
+
+      <div class="photo-grid">
+        <!-- Slot 1 — ganti src dengan path foto kamu -->
+        <div class="photo-slot">
+          <img
+            src="foto1.jpg"
+            alt="Foto 1"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'flex';
+            "
+          />
+          <div class="photo-placeholder">
+            <span class="ph-icon">🖼️</span>
+            <span class="ph-label">foto1.jpg</span>
+          </div>
+          <div class="photo-overlay">
+            <span class="photo-caption">zau zau zau</span>
+          </div>
+        </div>
+
+        <!-- Slot 2 -->
+        <div class="photo-slot">
+          <img
+            src="foto2.jpg"
+            alt="Foto 2"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'flex';
+            "
+          />
+          <div class="photo-placeholder">
+            <span class="ph-icon">🖼️</span>
+            <span class="ph-label">foto2.jpg</span>
+          </div>
+          <div class="photo-overlay">
+            <span class="photo-caption">zau zau zau</span>
+          </div>
+        </div>
+
+        <!-- Slot 3 -->
+        <div class="photo-slot">
+          <img
+            src="foto3.jpg"
+            alt="Foto 3"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'flex';
+            "
+          />
+          <div class="photo-placeholder">
+            <span class="ph-icon">🖼️</span>
+            <span class="ph-label">foto3.jpg</span>
+          </div>
+          <div class="photo-overlay">
+            <span class="photo-caption">zau zau zau</span>
+          </div>
+        </div>
+
+        <!-- Slot 4 -->
+        <div class="photo-slot">
+          <img
+            src="foto4.jpg"
+            alt="Foto 4"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'flex';
+            "
+          />
+          <div class="photo-placeholder">
+            <span class="ph-icon">🖼️</span>
+            <span class="ph-label">foto4.jpg</span>
+          </div>
+          <div class="photo-overlay">
+            <span class="photo-caption">zau zau zau</span>
+          </div>
+        </div>
+
+        <!-- Slot 5 -->
+        <div class="photo-slot">
+          <img
+            src="foto5.jpg"
+            alt="Foto 5"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'flex';
+            "
+          />
+          <div class="photo-placeholder">
+            <span class="ph-icon">🖼️</span>
+            <span class="ph-label">foto5.jpg</span>
+          </div>
+          <div class="photo-overlay">
+            <span class="photo-caption">zau zau zau</span>
+          </div>
+        </div>
+
+        <!-- Slot 6 -->
+        <div class="photo-slot">
+          <img
+            src="foto6.jpg"
+            alt="Foto 6"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'flex';
+            "
+          />
+          <div class="photo-placeholder">
+            <span class="ph-icon">🖼️</span>
+            <span class="ph-label">foto6.jpg</span>
+          </div>
+          <div class="photo-overlay">
+            <span class="photo-caption">zau zau zau</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="div" />
+
+    <!-- ══ COUNTDOWN ══ -->
+    <section class="countdown-section">
+      <p class="section-tag" style="text-align: center; margin-bottom: 2rem">
+        ⏳ selamat masuk di fase orang orang vintage
+      </p>
+      <div class="countdown-ring">
+        <div class="countdown-number" id="ageNum">18</div>
+        <div class="countdown-label">tahun</div>
+      </div>
+      <p class="countdown-text" id="daysText">Loading…</p>
+    </section>
+
+    <hr class="div" />
+
+    <!-- ══ CAKE ══ -->
+    <section class="cake-section">
+      <span class="cake" id="cake" onclick="cakeClick(event)">🎂</span>
+      <p class="cake-hint">!!!Klik klik klik!!! 🎉</p>
+    </section>
+
+    <hr class="div" />
+
+    <!-- ══ WISHES ══ -->
+    <section class="wishes-section">
+      <p class="section-tag">💌 Doa & Harapan</p>
+      <h2 class="section-heading">
+        Untuk
+        <em style="font-style: italic; color: var(--gold)">Arlita</em> Mahluk
+        anomali
+      </h2>
+      <div class="wishes-grid">
+        <div class="wish-card">
+          <span class="wish-icon">🌟</span>
+          <h3 class="wish-title">
+            ikan hiu makan paku .. mana ada hiu makan paku
+          </h3>
+          <p class="wish-body">
+            Semoga setiap langkahmu selalu dipenuhi kebahagiaan, kesehatan, dan
+            keberkahan. Semoga segala impian yang sedang kamu perjuangkan
+            dimudahkan jalannya dan satu per satu bisa tercapai, thank you for
+            being a good friend, who is always there in joy and sorrow, stay
+            strong keep spirit and angan pernah berhenti percaya pada dirimu
+            sendiri. Aku doakan yang terbaik selalu menyertaimu.
+          </p>
+        </div>
+        <div class="wish-card">
+          <span class="wish-icon">💫</span>
+          <h3 class="wish-title">for your dreams</h3>
+          <p class="wish-body">
+            Jangan pernah berhenti mengejar mimpimu, meskipun jalannya terasa
+            berat dan melelahkan, Every effort, tear, and struggle you go
+            through today will be the reason you smile proudly in the future,
+            Percayalah, proses tidak akan mengkhianati hasil. Tetap kuat, tetap
+            melangkah, dan jangan takut gagal, karena mimpi besar selalu dimulai
+            dari keberanian untuk terus mencoba. Aku yakin kamu bisa mencapai
+            semua yang kamu impikan.
+          </p>
+        </div>
+        <div class="wish-card">
+          <span class="wish-icon">🌸</span>
+          <h3 class="wish-title">zau zau zau</h3>
+          <p class="wish-body">
+            satu titik dua koma, kamu kecik pendek botol yakult batu ngeyel, aku
+            rhoma ... jauh di mata dekat di hati puserrr warna warna apa yang ga
+            peduli biru dont care sayur sayur apa yang dingin sayur cold...
+            hahahaha ketawa ga!!!, ga ketawa gua jewerrr luuu
+          </p>
+        </div>
+        <div class="wish-card">
+          <span class="wish-icon">🚀</span>
+          <h3 class="wish-title">
+            tak perlu kata kata hanya perlu bukti nyata
+          </h3>
+          <p class="wish-body">
+            Tidak semua proses berjalan mudah, tapi setiap langkah kecil tetap
+            membawa kamu lebih dekat pada tujuan. Jangan menyerah hanya karena
+            lelah, istirahatlah jika perlu lalu lanjutkan kembali. Percayalah,
+            orang yang terus berusaha akan menemukan jalannya sendiri menuju
+            keberhasilan , be your self and never surrender.
+          </p>
+        </div>
+        <div class="wish-card">
+          <span class="wish-icon">🌟</span>
+          <h3 class="wish-title">eeuuu apa lagi ya .. ouh iya</h3>
+          <p class="wish-body">
+            Kadang seseorang terlihat kuat hanya karena ia terbiasa
+            menyembunyikan lelahnya sendiri. Tetaplah bertahan, karena tanpa
+            kamu sadari, ada banyak hal baik yang menunggumu di depan sana. Dan
+            jika hari ini terasa berat, ingatlah… masih ada yang mendoakan
+            kebahagiaanmu agar selalu tersenyum, Ada masa di mana seseorang
+            merasa ingin menyerah karena terlalu banyak hal yang dipikirkan,
+            terlalu banyak kecewa yang dipendam, dan terlalu sering merasa gagal
+            pada dirinya sendiri. Namun hebatnya, ia masih tetap bangun setiap
+            pagi, masih tetap mencoba menjalani hari, walaupun hatinya sudah
+            berkali-kali ingin berhenti, Tidak semua orang yang tersenyum
+            benar-benar bahagia. Ada yang setiap harinya tetap berjalan seperti
+            biasa, tetap menyapa, tetap tertawa, padahal hatinya sedang penuh
+            dengan lelah yang tidak pernah diceritakan kepada siapa pun. Kadang
+            hidup memang terasa tidak adil, ketika seseorang sudah berusaha
+            sekuat mungkin, tetapi hasilnya belum juga sesuai harapan. Hingga
+            akhirnya yang bisa dilakukan hanyalah diam, memendam semuanya
+            sendiri, dan berpura-pura baik-baik saja agar tidak merepotkan orang
+            lain
+          </p>
+        </div>
+        <div class="wish-card">
+          <span class="wish-icon">✨</span>
+          <h3 class="wish-title">end</h3>
+          <p class="wish-body">
+            mungkin di hari ulang tahun mu ini aku belum bisa memberi sesuatu
+            apa yang kamu inginkan dan harapkan, Yang kuberi bukan jam dan
+            cincin Bukan seikat bunga, atau puisi, juga kalung hati, Maaf
+            bukannya pelit atau nggak mau ngemodal dikit Yang ingin aku beri
+            padamu doa stulus hati.... wait wait wait lirik lagu inimah.. yaa
+            begitulah.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CLOSING ══ -->
+    <section class="closing">
+      <h2 class="closing-main">Happy birthday,<br /><em>zau zau zau </em></h2>
+      <p class="closing-sub">
+        17 mei 2008 &nbsp;·&nbsp; May today be the best day &nbsp;·&nbsp; 🎂
+      </p>
+    </section>
+
+    <footer>
+      by ilman arifin al-khawarizmi yang baik hati rajin menabung ramah dan
+      tidak sombong &nbsp;🥳&nbsp; for
+      <strong>Arlita Dzau Zachra alias zau zau </strong>
+    </footer>
+
+    <script>
+      /* ── CURSOR ── */
+      const cur = document.getElementById("cur");
+      const cur2 = document.getElementById("cur2");
+      let mx = 0,
+        my = 0,
+        tx = 0,
+        ty = 0;
+      document.addEventListener("mousemove", (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        cur.style.left = mx + "px";
+        cur.style.top = my + "px";
+      });
+      (function loop() {
+        tx += (mx - tx) * 0.16;
+        ty += (my - ty) * 0.16;
+        cur2.style.left = tx + "px";
+        cur2.style.top = ty + "px";
+        requestAnimationFrame(loop);
+      })();
+
+      /* ── STARFIELD CANVAS ── */
+      const cvs = document.getElementById("cvs");
+      const ctx = cvs.getContext("2d");
+      function rsz() {
+        cvs.width = window.innerWidth;
+        cvs.height = window.innerHeight;
+      }
+      rsz();
+      window.addEventListener("resize", rsz);
+      const stars = Array.from({ length: 130 }, () => ({
+        x: Math.random() * cvs.width,
+        y: Math.random() * cvs.height,
+        r: Math.random() * 1.3 + 0.3,
+        ph: Math.random() * Math.PI * 2,
+        spd: Math.random() * 0.003 + 0.001,
+      }));
+      (function tick() {
+        ctx.clearRect(0, 0, cvs.width, cvs.height);
+        const t = Date.now() * 0.001;
+        stars.forEach((s) => {
+          const a = 0.15 + 0.55 * Math.abs(Math.sin(t * s.spd * 40 + s.ph));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(253,246,238,${a})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(tick);
+      })();
+
+      /* ── AGE / COUNTDOWN ── */
+      (function () {
+        const bday = new Date("2008-05-17");
+        const today = new Date();
+        let age = today.getFullYear() - bday.getFullYear();
+        const mDiff = today.getMonth() - bday.getMonth();
+        if (mDiff < 0 || (mDiff === 0 && today.getDate() < bday.getDate()))
+          age--;
+        document.getElementById("ageNum").textContent = age;
+
+        const nextBday = new Date(
+          today.getFullYear(),
+          bday.getMonth(),
+          bday.getDate(),
+        );
+        if (nextBday <= today) nextBday.setFullYear(today.getFullYear() + 1);
+        const diff = Math.ceil((nextBday - today) / (1000 * 60 * 60 * 24));
+
+        const el = document.getElementById("daysText");
+        if (diff === 0)
+          el.textContent =
+            "🎉 Hari ini adalah hari ulang tahunmu! Happy Birthday, zau zau zau! 🎂";
+        else
+          el.innerHTML = `Ulang tahun berikutnya dalam <strong style="color:var(--gold)">${diff} hari</strong> lagi 🗓️`;
+      })();
+
+      /* ── CONFETTI ── */
+      const cols = [
+        "#f0c060",
+        "#e8608a",
+        "#c48fff",
+        "#60c8f0",
+        "#80f0a0",
+        "#f09040",
+      ];
+      function burst(cx, cy, n = 36) {
+        for (let i = 0; i < n; i++) {
+          const el = document.createElement("div");
+          el.className = "cf";
+          const ang = Math.random() * Math.PI * 2;
+          const dist = 80 + Math.random() * 180;
+          const sz = 5 + Math.random() * 8;
+          el.style.cssText = `left:${cx}px;top:${cy}px;width:${sz}px;height:${sz}px;
+      background:${cols[Math.floor(Math.random() * cols.length)]};
+      border-radius:${Math.random() > 0.5 ? "50%" : "3px"};`;
+          el.animate(
+            [
+              { transform: "translate(-50%,-50%) scale(1)", opacity: 1 },
+              {
+                transform: `translate(calc(-50% + ${Math.cos(ang) * dist}px),
+         calc(-50% + ${Math.sin(ang) * dist}px - 260px))
+         rotate(${360 + Math.random() * 360}deg) scale(.2)`,
+                opacity: 0,
+              },
+            ],
+            {
+              duration: 1200 + Math.random() * 700,
+              easing: "cubic-bezier(0,.9,.57,1)",
+              fill: "forwards",
+            },
+          );
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 2000);
+        }
+      }
+
+      function starPop(x, y) {
+        const el = document.createElement("div");
+        el.style.cssText = `position:fixed;left:${x}px;top:${y}px;font-size:1.8rem;
+    pointer-events:none;z-index:995;animation:starPop .7s ease forwards;`;
+        el.textContent = ["⭐", "✨", "💫", "🌟", "💥"][
+          Math.floor(Math.random() * 5)
+        ];
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 700);
+      }
+
+      /* ── CAKE ── */
+      const cakeEl = document.getElementById("cake");
+      const cakeEmojis = [
+        "🎂",
+        "🎆",
+        "🎇",
+        "🥳",
+        "🎊",
+        "🌟",
+        "✨",
+        "🎁",
+        "💝",
+        "🎉",
+      ];
+      let cc = 0;
+      function cakeClick(e) {
+        cc++;
+        burst(e.clientX, e.clientY, 30);
+        for (let i = 0; i < 4; i++)
+          setTimeout(
+            () =>
+              starPop(
+                e.clientX + (Math.random() - 0.5) * 120,
+                e.clientY + (Math.random() - 0.5) * 120,
+              ),
+            i * 80,
+          );
+        cakeEl.textContent = cakeEmojis[cc % cakeEmojis.length];
+      }
+
+      /* ── CURSOR SCALE ON INTERACTIVES ── */
+      document
+        .querySelectorAll(".wish-card,.photo-slot,.cake")
+        .forEach((el) => {
+          el.addEventListener("mouseenter", () => {
+            cur.style.width = "22px";
+            cur.style.height = "22px";
+            cur.style.background = "var(--rose)";
+          });
+          el.addEventListener("mouseleave", () => {
+            cur.style.width = "12px";
+            cur.style.height = "12px";
+            cur.style.background = "var(--gold)";
+          });
+        });
+
+      /* ── RANDOM STAR on mousemove (subtle) ── */
+      let lastStar = 0;
+      document.addEventListener("mousemove", (e) => {
+        if (Date.now() - lastStar > 800 && Math.random() < 0.15) {
+          lastStar = Date.now();
+          starPop(e.clientX, e.clientY);
+        }
+      });
+    </script>
+  </body>
+</html>
